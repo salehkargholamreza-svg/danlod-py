@@ -297,28 +297,6 @@
                     <span class="size">۲۵ مگابایت</span>
                 </div>
 
-                <!-- مک -->
-                <div class="card">
-                    <span class="card-icon">🍎</span>
-                    <h3>مک</h3>
-                    <p>نسخه‌ی macOS</p>
-                    <button class="download-btn" data-os="mac" onclick="handleDownload('mac')">
-                        دانلود DMG
-                    </button>
-                    <span class="size">۳۰ مگابایت</span>
-                </div>
-
-                <!-- لینوکس -->
-                <div class="card">
-                    <span class="card-icon">🐧</span>
-                    <h3>لینوکس</h3>
-                    <p>نسخه‌ی AppImage</p>
-                    <button class="download-btn" data-os="linux" onclick="handleDownload('linux')">
-                        دانلود AppImage
-                    </button>
-                    <span class="size">۲۸ مگابایت</span>
-                </div>
-            </div>
         </section>
 
         <!-- راهنما -->
@@ -338,12 +316,7 @@
                     <p>برنامه را از منوی استارت اجرا کنید</p>
                 </div>
             </div>
-        </section>
 
-        <!-- شمارنده دانلود (با JS) -->
-        <section class="counter-section">
-            <p>⬇️ تعداد کل دانلودها</p>
-            <span id="downloadCounter">۰</span>
         </section>
 
         <!-- فوتر -->
@@ -422,8 +395,6 @@
         function getOsName(os) {
             const names = {
                 windows: 'ویندوز',
-                mac: 'مک',
-                linux: 'لینوکس'
             };
             return names[os] || os;
         }
@@ -434,8 +405,6 @@
         function detectOS() {
             const platform = navigator.platform.toLowerCase();
             if (platform.includes('win')) return 'windows';
-            if (platform.includes('mac')) return 'mac';
-            if (platform.includes('linux')) return 'linux';
             return null;
         }
 
