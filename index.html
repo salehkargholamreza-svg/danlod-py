@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دانلود برنامه پایتونی</title>
+
+    <!-- ============ CSS ============ -->
+    <style>
+        /* تنظیمات کلی */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* هدر */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        /* بخش دانلود */
+        .download-section h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.6em;
+        }
+
+        .download-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card h3 {
+            color: white;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .size {
+            display: block;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8em;
+        }
+
+        /* بخش راهنما */
+        .guide {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .guide h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-radius: 15px;
+            transition: background 0.3s;
+        }
+
+        .step:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95em;
+        }
+
+        /* بخش شمارنده دانلود (با JS) */
+        .counter-section {
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .counter-section p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1em;
+        }
+
+        .counter-section span {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* فوتر */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 25px;
+            font-size: 0.9em;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #a29bfe;
+        }
+
+        /* پیام موفقیت */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(46, 213, 115, 0.95);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .download-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ محتوای HTML ============ -->
+    <div class="container">
+
+        <!-- هدر -->
+        <header>
+            <h1>🚀 برنامه پایتونی من</h1>
+            <p>یک برنامه‌ی دسکتاپ ساده و کاربردی</p>
+        </header>
+
+        <!-- بخش دانلود -->
+        <section class="download-section">
+            <h2>📥 دانلود نصب‌کننده</h2>
+
+            <div class="download-cards">
+                <!-- ویندوز -->
+                <div class="card">
+                    <span class="card-icon">🪟</span>
+                    <h3>ویندوز</h3>
+                    <p>نسخه‌ی ویندوز ۱۰ و ۱۱</p>
+                    <button class="download-btn" data-os="windows" onclick="handleDownload('windows')">
+                        دانلود EXE
+                    </button>
+                    <span class="size">۲۵ مگابایت</span>
+                </div>
+
+                <!-- مک -->
+                <div class="card">
+                    <span class="card-icon">🍎</span>
+                    <h3>مک</h3>
+                    <p>نسخه‌ی macOS</p>
+                    <button class="download-btn" data-os="mac" onclick="handleDownload('mac')">
+                        دانلود DMG
+                    </button>
+                    <span class="size">۳۰ مگابایت</span>
+                </div>
+
+                <!-- لینوکس -->
+                <div class="card">
+                    <span class="card-icon">🐧</span>
+                    <h3>لینوکس</h3>
+                    <p>نسخه‌ی AppImage</p>
+                    <button class="download-btn" data-os="linux" onclick="handleDownload('linux')">
+                        دانلود AppImage
+                    </button>
+                    <span class="size">۲۸ مگابایت</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- راهنما -->
+        <section class="guide">
+            <h2>📖 راهنمای نصب</h2>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">۱</span>
+                    <p>فایل مربوط به سیستم‌عامل خود را دانلود کنید</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">۲</span>
+                    <p>فایل را اجرا کنید و مراحل نصب را طی کنید</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">۳</span>
+                    <p>برنامه را از منوی استارت اجرا کنید</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- شمارنده دانلود (با JS) -->
+        <section class="counter-section">
+            <p>⬇️ تعداد کل دانلودها</p>
+            <span id="downloadCounter">۰</span>
+        </section>
+
+        <!-- فوتر -->
+        <footer>
+            <p>ساخته شده با ❤️ و پایتون</p>
+            <p>
+                <a href="https://github.com/your-username/my-python-app" target="_blank">
+                    مشاهده در گیت‌هاب
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- ============ پیام توست ============ -->
+    <div class="toast" id="toast">✅ دانلود شروع شد!</div>
+
+    <!-- ============ جاوا اسکریپت ============ -->
+    <script>
+        // ============================================================
+        // 1. شمارنده دانلود (ذخیره در localStorage)
+        // ============================================================
+        let downloadCount = localStorage.getItem('downloadCount')
+            ? parseInt(localStorage.getItem('downloadCount'))
+            : 0;
+
+        const counterEl = document.getElementById('downloadCounter');
+        counterEl.textContent = downloadCount;
+
+        function updateCounter() {
+            downloadCount++;
+            localStorage.setItem('downloadCount', downloadCount);
+            counterEl.textContent = downloadCount;
+        }
+
+        // ============================================================
+        // 2. تابع دانلود
+        // ============================================================
+        function handleDownload(os) {
+            // شمارنده را افزایش بده
+            updateCounter();
+
+            // نمایش پیام توست
+            showToast(`✅ دانلود نسخه‌ی ${getOsName(os)} شروع شد!`);
+
+            // به جای لینک واقعی، یک پیام در کنسول نشان بده
+            console.log(`دانلود فایل برای ${os} شروع شد`);
+
+            // (برای تست) بعد از ۲ ثانیه یک پیام دانلود شبیه‌سازی می‌کنیم
+            // در حالت واقعی، اینجا باید لینک دانلود واقعی قرار بدید:
+            // window.location.href = `../downloads/myapp-${os}.exe`;
+
+            // شبیه‌سازی دانلود با setTimeout
+            setTimeout(() => {
+                showToast(`✅ دانلود ${getOsName(os)} کامل شد!`);
+            }, 2000);
+        }
+
+        // ============================================================
+        // 3. نمایش پیام توست
+        // ============================================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            // بعد از ۳ ثانیه مخفی کن
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ============================================================
+        // 4. تابع کمکی برای اسم سیستم‌عامل
+        // ============================================================
+        function getOsName(os) {
+            const names = {
+                windows: 'ویندوز',
+                mac: 'مک',
+                linux: 'لینوکس'
+            };
+            return names[os] || os;
+        }
+
+        // ============================================================
+        // 5. تشخیص خودکار سیستم‌عامل کاربر
+        // ============================================================
+        function detectOS() {
+            const platform = navigator.platform.toLowerCase();
+            if (platform.includes('win')) return 'windows';
+            if (platform.includes('mac')) return 'mac';
+            if (platform.includes('linux')) return 'linux';
+            return null;
+        }
+
+        // برجسته کردن دکمه‌ی مناسب برای سیستم‌عامل کاربر
+        document.addEventListener('DOMContentLoaded', function() {
+            const userOS = detectOS();
+            if (userOS) {
+                const buttons = document.querySelectorAll('.download-btn');
+                buttons.forEach(btn => {
+                    if (btn.dataset.os === userOS) {
+                        btn.style.boxShadow = '0 0 30px rgba(102, 126, 234, 0.6)';
+                        btn.style.transform = 'scale(1.05)';
+                    }
+                });
+            }
+        });
+
+        // ============================================================
+        // 6. نمایش تعداد دانلود در کنسول (برای دیباگ)
+        // ============================================================
+        console.log(`📊 تعداد دانلودها: ${downloadCount}`);
+        console.log('🔥 سایت با HTML + CSS + JS ساخته شد!');
+    </script>
+
+</body>
+</html>
